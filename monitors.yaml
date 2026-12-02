@@ -1,0 +1,19 @@
+# What to watch. Paths are relative to the project folder unless absolute.
+interval_seconds: 30
+host:
+  cpu_load_per_core_max: 1.5
+  memory_used_pct_max: 90
+  disk_used_pct_max: 85
+http:                                  # uptime + latency (+ TLS expiry for https)
+  - {name: Monitoring console, url: "http://127.0.0.1:{port}/health", max_ms: 800}
+  # - {name: Company website, url: "https://example.com", max_ms: 1500, tls_min_days: 21}
+ssh_log:
+  path: samples/auth.log               # use /var/log/auth.log on a real server
+  max_failed: 20                       # alert above this many failed logins in the file window
+file_integrity:
+  - watched/sshd_config
+  - watched/app.env
+  # - /etc/passwd
+ports:
+  allowed: [22, 80, 443, 5000, 8000, 8080]
+webhook_env: MONITOR_WEBHOOK_URL         # optional: Slack/Teams/Discord-compatible incoming webhook
